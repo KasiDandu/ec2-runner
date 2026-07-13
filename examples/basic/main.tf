@@ -6,12 +6,12 @@ module "github_runner" {
   source = "../.."
 
   name      = "github-runner"
-  subnet_id = "subnet-xxxxxxxx"
-  vpc_id    = "vpc-xxxxxxxx"
+  subnet_id = "subnet-d0835e9d"
+  vpc_id    = "vpc-aebde3d4"
 
   ssh_cidr_blocks = ["203.0.113.0/24"]
 
-  github_repo_url     = "https://github.com/my-org/my-repo"
+  github_repo_url     = "https://github.com/KasiDandu/ec2-runner"
   github_runner_token = var.github_runner_token
 }
 
