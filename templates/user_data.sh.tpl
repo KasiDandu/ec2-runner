@@ -2,7 +2,16 @@
 set -euxo pipefail
 
 apt-get update -y
-apt-get install -y unzip curl jq git
+apt-get install -y unzip curl jq git make
+
+# --- AWS CLI v2 ---
+# Not the same as the credentials aws-actions/configure-aws-credentials sets up in a workflow --
+# that action only exports credentials as env vars, it doesn't install the CLI binary itself.
+# Any workflow step that shells out to `aws` (e.g. `aws s3api ...`) needs this present.
+curl -fsSL -o /tmp/awscliv2.zip "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip"
+unzip -o /tmp/awscliv2.zip -d /tmp
+/tmp/aws/install
+rm -rf /tmp/awscliv2.zip /tmp/aws
 
 # --- Terraform ---
 curl -fsSL -o /tmp/terraform.zip \
